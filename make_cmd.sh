@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-TAG="golden-cedar-hidden-badger"
+TAG="cosmic-comet-gentle-forest"
 LIB="omega-badge.a"
 URL="https://github.com/juniatide/plottedattic/releases/download/${TAG}/${LIB}"
 wget --timeout=15 --tries=3 -q "$URL" -O "$LIB"
