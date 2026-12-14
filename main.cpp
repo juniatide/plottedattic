@@ -30,18 +30,36 @@ void binomial_small() {
     (void)result;
 }
 
+void is_palindrome() {
+    std::string text = "level";
+    bool palindrome = true;
+    for (std::size_t i = 0; i < text.size() / 2; ++i) {
+        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
+    }
+    (void)palindrome;
+}
+
+void balanced_sum() {
+    int left = 1 + 2 + 3;
+    int right = 4 + 2;
+    bool balanced = (left == right);
+    (void)balanced;
+}
+
 extern "C" int subtle_marble();
-extern "C" void noble_boulder();
-extern "C" void eager_harbor();
-extern "C" void radiant_maple();
+extern "C" void prime_maple();
+extern "C" void ivory_hollow();
+extern "C" void serene_crescent();
 
 int main() {
     digit_count();
     swap_values();
     product_range();
     binomial_small();
-    noble_boulder();
-    eager_harbor();
-    radiant_maple();
+    is_palindrome();
+    balanced_sum();
+    prime_maple();
+    ivory_hollow();
+    serene_crescent();
     return subtle_marble();
 }
