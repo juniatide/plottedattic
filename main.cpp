@@ -79,6 +79,22 @@ void sort_small() {
     (void)values[0];
 }
 
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}
+
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -95,9 +111,12 @@ int main() {
     small_factorial();
     merge_text();
     sort_small();
+    is_even();
+    digit_product();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
