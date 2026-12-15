@@ -46,6 +46,18 @@ void balanced_sum() {
     (void)balanced;
 }
 
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -58,8 +70,11 @@ int main() {
     binomial_small();
     is_palindrome();
     balanced_sum();
+    midpoint_value();
+    small_factorial();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
 }
