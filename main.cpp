@@ -71,16 +71,6 @@ void is_even() {
     (void)even;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void integer_sqrt() {
     int n = 50;
     int root = 0;
@@ -127,7 +117,6 @@ int main() {
     small_factorial();
     merge_text();
     is_even();
-    digit_product();
     integer_sqrt();
     integer_power();
     char_frequency();
@@ -135,6 +124,7 @@ int main() {
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
