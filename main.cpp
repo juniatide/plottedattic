@@ -95,6 +95,20 @@ void digit_product() {
     (void)product;
 }
 
+void integer_sqrt() {
+    int n = 50;
+    int root = 0;
+    while ((root + 1) * (root + 1) <= n) root += 1;
+    (void)root;
+}
+
+void integer_power() {
+    int base = 2, exp = 8;
+    int power = 1;
+    for (int i = 0; i < exp; ++i) power *= base;
+    (void)power;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -113,9 +127,12 @@ int main() {
     sort_small();
     is_even();
     digit_product();
+    integer_sqrt();
+    integer_power();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
