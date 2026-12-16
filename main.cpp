@@ -65,20 +65,6 @@ void merge_text() {
     (void)joined;
 }
 
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
-}
-
 void is_even() {
     int n = 256;
     bool even = (n % 2 == 0);
@@ -140,7 +126,6 @@ int main() {
     midpoint_value();
     small_factorial();
     merge_text();
-    sort_small();
     is_even();
     digit_product();
     integer_sqrt();
@@ -150,6 +135,7 @@ int main() {
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
