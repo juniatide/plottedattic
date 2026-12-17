@@ -39,13 +39,6 @@ void is_palindrome() {
     (void)palindrome;
 }
 
-void balanced_sum() {
-    int left = 1 + 2 + 3;
-    int right = 4 + 2;
-    bool balanced = (left == right);
-    (void)balanced;
-}
-
 void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
@@ -112,7 +105,6 @@ int main() {
     product_range();
     binomial_small();
     is_palindrome();
-    balanced_sum();
     midpoint_value();
     small_factorial();
     merge_text();
@@ -124,6 +116,7 @@ int main() {
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
