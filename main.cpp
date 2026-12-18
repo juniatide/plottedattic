@@ -177,6 +177,44 @@ void square_value() {
     (void)square;
 }
 
+void count_minesweeper_neighbors() {
+    std::vector<std::string> field = {"*....", "..*..", "....*", ".*...", "....."};
+    int rows = 5, cols = 5;
+    int total_adjacent = 0;
+    int safe_cells = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (field[r][c] == '*') continue;
+            int mines = 0;
+            for (int dr = -1; dr <= 1; ++dr)
+                for (int dc = -1; dc <= 1; ++dc) {
+                    int nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && field[nr][nc] == '*') mines++;
+                }
+            total_adjacent += mines;
+            if (mines == 0) safe_cells++;
+        }
+    int result = total_adjacent * 100 + safe_cells;
+    (void)result;
+}
+
+void drive_pedestrian_crossing() {
+    std::string events = "b..b.b....b..";
+    int state = 0;
+    int countdown = 0;
+    int walk_signals = 0;
+    int pending = 0;
+    for (char e : events) {
+        if (e == 'b') pending = 1;
+        if (state == 0 && pending) { state = 1; countdown = 2; }
+        else if (state == 1 && --countdown == 0) { state = 2; countdown = 3; pending = 0; walk_signals++; }
+        else if (state == 2 && --countdown == 0) { state = 3; countdown = 1; }
+        else if (state == 3 && --countdown == 0) state = 0;
+    }
+    int result = walk_signals * 10 + state;
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -206,9 +244,12 @@ int main() {
     count_spaces();
     text_length();
     square_value();
+    count_minesweeper_neighbors();
+    drive_pedestrian_crossing();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
