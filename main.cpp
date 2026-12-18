@@ -215,6 +215,30 @@ void drive_pedestrian_crossing() {
     (void)result;
 }
 
+void validate_ean8_barcode() {
+    std::string codes[2] = {"96385074", "55123457"};
+    int valid = 0;
+    for (int c = 0; c < 2; ++c) {
+        int sum = 0;
+        for (std::size_t i = 0; i < 7; ++i) {
+            sum += (codes[c][i] - '0') * (i % 2 == 0 ? 3 : 1);
+        }
+        valid += (10 - sum % 10) % 10 == codes[c][7] - '0' ? 1 : 0;
+    }
+    int result = valid;
+    (void)result;
+}
+
+void length_of_last_word() {
+    std::string s = "   fly me   to   the moon  ";
+    std::size_t end = s.size();
+    while (end > 0 && s[end - 1] == ' ') --end;
+    std::size_t start = end;
+    while (start > 0 && s[start - 1] != ' ') --start;
+    std::size_t length = end - start;
+    (void)length;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -246,9 +270,12 @@ int main() {
     square_value();
     count_minesweeper_neighbors();
     drive_pedestrian_crossing();
+    validate_ean8_barcode();
+    length_of_last_word();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
