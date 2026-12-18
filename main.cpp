@@ -134,6 +134,21 @@ void is_prime() {
     (void)prime;
 }
 
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
+void arithmetic_sum() {
+    int first = 3, diff = 4, count = 9;
+    int last = first + diff * (count - 1);
+    int total = (first + last) * count / 2;
+    (void)total;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -157,9 +172,12 @@ int main() {
     sort_small();
     digit_product();
     is_prime();
+    alternate_sum();
+    arithmetic_sum();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
