@@ -165,6 +165,18 @@ void count_spaces() {
     (void)spaces;
 }
 
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -192,9 +204,12 @@ int main() {
     arithmetic_sum();
     sum_pair();
     count_spaces();
+    text_length();
+    square_value();
     prime_maple();
     ivory_hollow();
     serene_crescent();
+    return subtle_marble();
     return subtle_marble();
     return subtle_marble();
     return subtle_marble();
