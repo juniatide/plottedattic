@@ -269,6 +269,38 @@ void perform_gaussian_elimination_step() {
     (void)result;
 }
 
+void validate_utf8_sequence() {
+    std::vector<unsigned int> bytes = {0x48u, 0xC3u, 0xA9u, 0xE2u, 0x82u, 0xACu, 0xFFu};
+    bool valid = true;
+    std::size_t i = 0;
+    while (i < bytes.size() && valid) {
+        unsigned int lead = bytes[i];
+        std::size_t extra = lead < 0x80u ? 0 : (lead >> 5) == 0x6u ? 1 : (lead >> 4) == 0xEu ? 2 : (lead >> 3) == 0x1Eu ? 3 : 9;
+        if (extra == 9 || i + extra >= bytes.size()) { valid = false; break; }
+        for (std::size_t k = 1; k <= extra; ++k) {
+            if ((bytes[i + k] & 0xC0u) != 0x80u) valid = false;
+        }
+        i += extra + 1;
+    }
+    int result = valid ? 1 : 0;
+    (void)result;
+}
+
+void find_mode_value() {
+    int data[12] = {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8};
+    int best_value = data[0], best_count = 0;
+    for (int candidate : data) {
+        int count = 0;
+        for (int v : data) count += (v == candidate);
+        if (count > best_count || (count == best_count && candidate < best_value)) {
+            best_count = count;
+            best_value = candidate;
+        }
+    }
+    (void)best_value;
+    (void)best_count;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -304,6 +336,8 @@ int main() {
     length_of_last_word();
     rail_fence_cipher_encode();
     perform_gaussian_elimination_step();
+    validate_utf8_sequence();
+    find_mode_value();
     prime_maple();
     ivory_hollow();
     serene_crescent();
