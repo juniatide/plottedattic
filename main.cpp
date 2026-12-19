@@ -287,6 +287,36 @@ void find_mode_value() {
     (void)best_count;
 }
 
+void maximum_repeating_substring_k() {
+    std::string sequence = "ababc", word = "ab";
+    int k = 0;
+    std::string repeated;
+    while (repeated.size() + word.size() <= sequence.size() + word.size()) {
+        repeated += word;
+        if (sequence.find(repeated) == std::string::npos) break;
+        ++k;
+    }
+    (void)k;
+}
+
+void judge_circle_moves() {
+    std::string moves = "UDLRUD";
+    int x = 0, y = 0;
+    for (char c : moves) {
+        switch (c) {
+            case 'U': ++y; break;
+            case 'D': --y; break;
+            case 'L': --x; break;
+            case 'R': ++x; break;
+            default: break;
+        }
+    }
+    bool back_to_origin = (x == 0 && y == 0);
+    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
+    (void)back_to_origin;
+    (void)manhattan;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -323,6 +353,8 @@ int main() {
     perform_gaussian_elimination_step();
     validate_utf8_sequence();
     find_mode_value();
+    maximum_repeating_substring_k();
+    judge_circle_moves();
     prime_maple();
     ivory_hollow();
     serene_crescent();
