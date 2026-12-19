@@ -239,6 +239,36 @@ void length_of_last_word() {
     (void)length;
 }
 
+void rail_fence_cipher_encode() {
+    std::string plain = "WEAREDISCOVEREDFLEEATONCE";
+    const int rails = 3;
+    std::vector<std::string> rows(rails);
+    int row = 0, direction = 1;
+    for (char c : plain) {
+        rows[static_cast<std::size_t>(row)].push_back(c);
+        if (row == 0) direction = 1;
+        else if (row == rails - 1) direction = -1;
+        row += direction;
+    }
+    std::string cipher;
+    for (const auto& r : rows) cipher += r;
+    (void)cipher;
+}
+
+void perform_gaussian_elimination_step() {
+    double aug[3][4] = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int pivot = 0;
+    for (int r = pivot + 1; r < 3; ++r) {
+        double factor = aug[r][pivot] / aug[pivot][pivot];
+        for (int c = pivot; c < 4; ++c) aug[r][c] -= factor * aug[pivot][c];
+    }
+    double x3 = aug[2][3] / aug[2][2];
+    double x2 = (aug[1][3] - aug[1][2] * x3) / aug[1][1];
+    double x1 = (aug[0][3] - aug[0][2] * x3 - aug[0][1] * x2) / aug[0][0];
+    double result = x1 * 100 + x2 * 10 + x3;
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -272,23 +302,10 @@ int main() {
     drive_pedestrian_crossing();
     validate_ean8_barcode();
     length_of_last_word();
+    rail_fence_cipher_encode();
+    perform_gaussian_elimination_step();
     prime_maple();
     ivory_hollow();
     serene_crescent();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
-    return subtle_marble();
     return subtle_marble();
 }
