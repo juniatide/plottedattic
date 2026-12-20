@@ -101,25 +101,6 @@ void balanced_sum() {
     (void)balanced;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
-void is_prime() {
-    int n = 97;
-    bool prime = (n > 1);
-    for (int d = 2; d * d <= n; ++d) {
-        if (n % d == 0) { prime = false; break; }
-    }
-    (void)prime;
-}
-
 void alternate_sum() {
     int acc = 0;
     for (int i = 1; i <= 12; ++i) {
@@ -367,8 +348,6 @@ int main() {
     char_frequency();
     factorial_sum();
     balanced_sum();
-    digit_product();
-    is_prime();
     alternate_sum();
     arithmetic_sum();
     sum_pair();
