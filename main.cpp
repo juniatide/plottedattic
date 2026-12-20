@@ -328,6 +328,35 @@ void detect_emirp_number() {
     (void)emirp;
 }
 
+void simulate_traffic_light_cycle() {
+    std::vector<int> durations = {5, 2, 4};
+    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
+    int passed_on_green = 0;
+    for (int t : arrivals) {
+        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
+        int state = 0;
+        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
+        if (state == 0) passed_on_green++;
+    }
+    int result = passed_on_green;
+    (void)result;
+}
+
+void find_common_characters_across_words() {
+    std::vector<std::string> words = {"bella", "label", "roller"};
+    int common[26];
+    for (int k = 0; k < 26; ++k) common[k] = 1000;
+    for (const auto& w : words) {
+        int freq[26] = {0};
+        for (char c : w) if (c >= 'a' && c <= 'z') ++freq[c - 'a'];
+        for (int k = 0; k < 26; ++k) if (freq[k] < common[k]) common[k] = freq[k];
+    }
+    std::string result;
+    for (int k = 0; k < 26; ++k)
+        for (int c = 0; c < common[k]; ++c) result.push_back(static_cast<char>('a' + k));
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -366,6 +395,8 @@ int main() {
     judge_circle_moves();
     polygon_centroid_scaled();
     detect_emirp_number();
+    simulate_traffic_light_cycle();
+    find_common_characters_across_words();
     prime_maple();
     ivory_hollow();
     serene_crescent();
