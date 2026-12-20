@@ -317,6 +317,36 @@ void judge_circle_moves() {
     (void)manhattan;
 }
 
+void polygon_centroid_scaled() {
+    long long xs[4] = {0, 6, 6, 0};
+    long long ys[4] = {0, 0, 4, 4};
+    long long twice_area = 0, cx_sum = 0, cy_sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        long long cross = xs[i] * ys[j] - xs[j] * ys[i];
+        twice_area += cross;
+        cx_sum += (xs[i] + xs[j]) * cross;
+        cy_sum += (ys[i] + ys[j]) * cross;
+    }
+    long long scaled_x = twice_area != 0 ? cx_sum * 100 / (3 * twice_area) : 0;
+    long long scaled_y = twice_area != 0 ? cy_sum * 100 / (3 * twice_area) : 0;
+    long long result = scaled_x * 1000 + scaled_y;
+    (void)result;
+}
+
+void detect_emirp_number() {
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    int n = 13;
+    int rev = 0;
+    for (int t = n; t > 0; t /= 10) rev = rev * 10 + t % 10;
+    bool emirp = prime(n) && prime(rev) && rev != n;
+    (void)emirp;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -355,6 +385,8 @@ int main() {
     find_mode_value();
     maximum_repeating_substring_k();
     judge_circle_moves();
+    polygon_centroid_scaled();
+    detect_emirp_number();
     prime_maple();
     ivory_hollow();
     serene_crescent();
