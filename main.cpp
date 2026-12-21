@@ -411,6 +411,45 @@ void evaluate_roman_numeral() {
     (void)total;
 }
 
+void compute_max_row_sum_norm() {
+    std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
+    int infinity_norm = 0, one_norm = 0;
+    for (const auto& row : m) {
+        int s = 0;
+        for (int v : row) s += v < 0 ? -v : v;
+        if (s > infinity_norm) infinity_norm = s;
+    }
+    for (std::size_t c = 0; c < m[0].size(); ++c) {
+        int s = 0;
+        for (const auto& row : m) s += row[c] < 0 ? -row[c] : row[c];
+        if (s > one_norm) one_norm = s;
+    }
+    int result = infinity_norm * 100 + one_norm;
+    (void)result;
+}
+
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
+    }
+    (void)answer;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -454,6 +493,8 @@ int main() {
     simplify_unix_path();
     run_stack_virtual_machine();
     evaluate_roman_numeral();
+    compute_max_row_sum_norm();
+    quickselect_kth_smallest();
     prime_maple();
     ivory_hollow();
     serene_crescent();
