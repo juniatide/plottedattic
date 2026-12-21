@@ -375,6 +375,42 @@ void simplify_unix_path() {
     (void)result;
 }
 
+void run_stack_virtual_machine() {
+    std::vector<int> bytecode = {1, 6, 1, 7, 3, 1, 2, 4, 5, 2, 1, 9, 6, 0};
+    std::vector<long long> stack;
+    std::size_t ip = 0;
+    int budget = 100;
+    while (ip < bytecode.size() && budget-- > 0) {
+        int op = bytecode[ip++];
+        if (op == 0) break;
+        if (op == 1) { stack.push_back(bytecode[ip++]); continue; }
+        if (stack.size() < 2) break;
+        long long b = stack.back(); stack.pop_back();
+        long long a = stack.back(); stack.pop_back();
+        if (op == 2) stack.push_back(a + b);
+        else if (op == 3) stack.push_back(a * b);
+        else if (op == 4) stack.push_back(a - b);
+        else if (op == 5) stack.push_back(b > a ? b : a);
+        else if (op == 6) stack.push_back(b != 0 ? a % b : 0);
+    }
+    long long result = stack.empty() ? 0 : stack.back();
+    (void)result;
+}
+
+void evaluate_roman_numeral() {
+    std::string roman = "MCMXCIV";
+    const std::string symbols = "IVXLCDM";
+    const int weights[7] = {1, 5, 10, 50, 100, 500, 1000};
+    int total = 0, previous = 0;
+    for (std::size_t i = roman.size(); i > 0; --i) {
+        std::size_t pos = symbols.find(roman[i - 1]);
+        int current = weights[pos];
+        total += (current < previous) ? -current : current;
+        previous = current;
+    }
+    (void)total;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -416,6 +452,8 @@ int main() {
     find_common_characters_across_words();
     simulate_traffic_light_cycle();
     simplify_unix_path();
+    run_stack_virtual_machine();
+    evaluate_roman_numeral();
     prime_maple();
     ivory_hollow();
     serene_crescent();
