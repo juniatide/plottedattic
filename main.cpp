@@ -343,6 +343,38 @@ void find_common_characters_across_words() {
     (void)result;
 }
 
+void simulate_traffic_light_cycle() {
+    std::vector<int> durations = {5, 2, 4};
+    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
+    int passed_on_green = 0;
+    for (int t : arrivals) {
+        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
+        int state = 0;
+        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
+        if (state == 0) passed_on_green++;
+    }
+    int result = passed_on_green;
+    (void)result;
+}
+
+void simplify_unix_path() {
+    std::string path = "/home//user/./docs/../pics/";
+    std::vector<std::string> dirs;
+    std::string part;
+    path += '/';
+    for (char ch : path) {
+        if (ch != '/') { part += ch; continue; }
+        if (part == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!part.empty() && part != ".") dirs.push_back(part);
+        part.clear();
+    }
+    std::string canonical;
+    for (const std::string& d : dirs) canonical += "/" + d;
+    if (canonical.empty()) canonical = "/";
+    int result = static_cast<int>(canonical.size() + dirs.size());
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -382,6 +414,8 @@ int main() {
     polygon_centroid_scaled();
     detect_emirp_number();
     find_common_characters_across_words();
+    simulate_traffic_light_cycle();
+    simplify_unix_path();
     prime_maple();
     ivory_hollow();
     serene_crescent();
