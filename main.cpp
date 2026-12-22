@@ -450,6 +450,28 @@ void quickselect_kth_smallest() {
     (void)answer;
 }
 
+void detect_spy_number() {
+    int n = 1124;
+    int sum = 0, product = 1;
+    for (int t = n; t > 0; t /= 10) {
+        sum += t % 10;
+        product *= t % 10;
+    }
+    bool spy = sum == product;
+    (void)spy;
+}
+
+void count_inversions_bruteforce() {
+    int arr[8] = {8, 4, 2, 1, 6, 3, 7, 5};
+    int inversions = 0;
+    for (int i = 0; i < 8; ++i) {
+        for (int j = i + 1; j < 8; ++j) {
+            if (arr[i] > arr[j]) ++inversions;
+        }
+    }
+    (void)inversions;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -495,6 +517,8 @@ int main() {
     evaluate_roman_numeral();
     compute_max_row_sum_norm();
     quickselect_kth_smallest();
+    detect_spy_number();
+    count_inversions_bruteforce();
     prime_maple();
     ivory_hollow();
     serene_crescent();
