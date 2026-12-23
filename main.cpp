@@ -137,27 +137,6 @@ void square_value() {
     (void)square;
 }
 
-void count_minesweeper_neighbors() {
-    std::vector<std::string> field = {"*....", "..*..", "....*", ".*...", "....."};
-    int rows = 5, cols = 5;
-    int total_adjacent = 0;
-    int safe_cells = 0;
-    for (int r = 0; r < rows; ++r)
-        for (int c = 0; c < cols; ++c) {
-            if (field[r][c] == '*') continue;
-            int mines = 0;
-            for (int dr = -1; dr <= 1; ++dr)
-                for (int dc = -1; dc <= 1; ++dc) {
-                    int nr = r + dr, nc = c + dc;
-                    if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && field[nr][nc] == '*') mines++;
-                }
-            total_adjacent += mines;
-            if (mines == 0) safe_cells++;
-        }
-    int result = total_adjacent * 100 + safe_cells;
-    (void)result;
-}
-
 void drive_pedestrian_crossing() {
     std::string events = "b..b.b....b..";
     int state = 0;
@@ -476,7 +455,6 @@ int main() {
     count_spaces();
     text_length();
     square_value();
-    count_minesweeper_neighbors();
     drive_pedestrian_crossing();
     validate_ean8_barcode();
     length_of_last_word();
