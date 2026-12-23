@@ -465,6 +465,35 @@ void simulate_traffic_light_cycle() {
     (void)result;
 }
 
+void count_two_sum_pairs() {
+    std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
+    int target = 10;
+    int pairs = 0;
+    long pair_products = 0;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            if (nums[i] + nums[j] == target) {
+                ++pairs;
+                pair_products += static_cast<long>(nums[i]) * nums[j];
+            }
+        }
+    }
+    (void)pairs;
+    (void)pair_products;
+}
+
+void extract_rightmost_zero_bit() {
+    unsigned int value = 0b11101011u;
+    unsigned int inverted = ~value;
+    unsigned int lowest_zero = inverted & (0u - inverted);
+    int position = 0;
+    for (unsigned int walk = lowest_zero; walk > 1u; walk >>= 1) {
+        ++position;
+    }
+    int result = position;
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -511,6 +540,8 @@ int main() {
     count_inversions_bruteforce();
     count_minesweeper_neighbors();
     simulate_traffic_light_cycle();
+    count_two_sum_pairs();
+    extract_rightmost_zero_bit();
     prime_maple();
     ivory_hollow();
     serene_crescent();
