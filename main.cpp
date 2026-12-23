@@ -494,6 +494,37 @@ void extract_rightmost_zero_bit() {
     (void)result;
 }
 
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
+void generate_perrin_sequence() {
+    long long p0 = 3, p1 = 0, p2 = 2;
+    int n = 30;
+    for (int i = 3; i <= n; ++i) {
+        long long p3 = p0 + p1;
+        p0 = p1;
+        p1 = p2;
+        p2 = p3;
+    }
+    bool divides_index_claim = (n > 1 && p2 % n == 0);
+    (void)p2;
+    (void)divides_index_claim;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -542,6 +573,8 @@ int main() {
     simulate_traffic_light_cycle();
     count_two_sum_pairs();
     extract_rightmost_zero_bit();
+    look_and_say_run_lengths();
+    generate_perrin_sequence();
     prime_maple();
     ivory_hollow();
     serene_crescent();
