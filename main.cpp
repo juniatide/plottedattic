@@ -430,6 +430,41 @@ void count_inversions_bruteforce() {
     (void)inversions;
 }
 
+void count_minesweeper_neighbors() {
+    std::vector<std::string> field = {"*....", "..*..", "....*", ".*...", "....."};
+    int rows = 5, cols = 5;
+    int total_adjacent = 0;
+    int safe_cells = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (field[r][c] == '*') continue;
+            int mines = 0;
+            for (int dr = -1; dr <= 1; ++dr)
+                for (int dc = -1; dc <= 1; ++dc) {
+                    int nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && field[nr][nc] == '*') mines++;
+                }
+            total_adjacent += mines;
+            if (mines == 0) safe_cells++;
+        }
+    int result = total_adjacent * 100 + safe_cells;
+    (void)result;
+}
+
+void simulate_traffic_light_cycle() {
+    std::vector<int> durations = {5, 2, 4};
+    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
+    int passed_on_green = 0;
+    for (int t : arrivals) {
+        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
+        int state = 0;
+        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
+        if (state == 0) passed_on_green++;
+    }
+    int result = passed_on_green;
+    (void)result;
+}
+
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -474,6 +509,8 @@ int main() {
     quickselect_kth_smallest();
     detect_spy_number();
     count_inversions_bruteforce();
+    count_minesweeper_neighbors();
+    simulate_traffic_light_cycle();
     prime_maple();
     ivory_hollow();
     serene_crescent();
