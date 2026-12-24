@@ -451,20 +451,6 @@ void count_minesweeper_neighbors() {
     (void)result;
 }
 
-void simulate_traffic_light_cycle() {
-    std::vector<int> durations = {5, 2, 4};
-    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
-    int passed_on_green = 0;
-    for (int t : arrivals) {
-        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
-        int state = 0;
-        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
-        if (state == 0) passed_on_green++;
-    }
-    int result = passed_on_green;
-    (void)result;
-}
-
 void count_two_sum_pairs() {
     std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
     int target = 10;
@@ -480,18 +466,6 @@ void count_two_sum_pairs() {
     }
     (void)pairs;
     (void)pair_products;
-}
-
-void extract_rightmost_zero_bit() {
-    unsigned int value = 0b11101011u;
-    unsigned int inverted = ~value;
-    unsigned int lowest_zero = inverted & (0u - inverted);
-    int position = 0;
-    for (unsigned int walk = lowest_zero; walk > 1u; walk >>= 1) {
-        ++position;
-    }
-    int result = position;
-    (void)result;
 }
 
 void look_and_say_run_lengths() {
@@ -570,9 +544,7 @@ int main() {
     detect_spy_number();
     count_inversions_bruteforce();
     count_minesweeper_neighbors();
-    simulate_traffic_light_cycle();
     count_two_sum_pairs();
-    extract_rightmost_zero_bit();
     look_and_say_run_lengths();
     generate_perrin_sequence();
     prime_maple();
