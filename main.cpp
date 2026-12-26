@@ -499,20 +499,6 @@ void generate_perrin_sequence() {
     (void)divides_index_claim;
 }
 
-void simulate_traffic_light_cycle() {
-    std::vector<int> durations = {5, 2, 4};
-    std::vector<int> arrivals = {0, 3, 6, 8, 11, 14, 20, 25};
-    int passed_on_green = 0;
-    for (int t : arrivals) {
-        int phase_offset = t % (durations[0] + durations[1] + durations[2]);
-        int state = 0;
-        while (state < 2 && phase_offset >= durations[state]) phase_offset -= durations[state++];
-        if (state == 0) passed_on_green++;
-    }
-    int result = passed_on_green;
-    (void)result;
-}
-
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -561,7 +547,6 @@ int main() {
     count_two_sum_pairs();
     look_and_say_run_lengths();
     generate_perrin_sequence();
-    simulate_traffic_light_cycle();
     prime_maple();
     ivory_hollow();
     serene_crescent();
