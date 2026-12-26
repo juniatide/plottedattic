@@ -513,18 +513,6 @@ void simulate_traffic_light_cycle() {
     (void)result;
 }
 
-void extract_rightmost_zero_bit() {
-    unsigned int value = 0b11101011u;
-    unsigned int inverted = ~value;
-    unsigned int lowest_zero = inverted & (0u - inverted);
-    int position = 0;
-    for (unsigned int walk = lowest_zero; walk > 1u; walk >>= 1) {
-        ++position;
-    }
-    int result = position;
-    (void)result;
-}
-
 extern "C" int subtle_marble();
 extern "C" void prime_maple();
 extern "C" void ivory_hollow();
@@ -574,7 +562,6 @@ int main() {
     look_and_say_run_lengths();
     generate_perrin_sequence();
     simulate_traffic_light_cycle();
-    extract_rightmost_zero_bit();
     prime_maple();
     ivory_hollow();
     serene_crescent();
